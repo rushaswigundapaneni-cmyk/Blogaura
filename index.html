@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>BLOGAURA </title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+color:#5C4033;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    background-image: url("beige.jpg"); /* replace with your image name */
+
+    background-size: cover;        /* fills screen perfectly */
+    background-position: center;   /* keeps image centered */
+    background-repeat: no-repeat;  /* prevents repeating */
+    background-attachment: fixed;  /* smooth fixed background */
+
+    overflow-x: hidden;            /* prevents horizontal overlap */
+}
+.logo{
+
+font-family:'Playfair Display', serif;
+
+font-size:42px;
+
+color:#5C4033;
+
+font-weight:700;
+
+letter-spacing:2px;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+.logo:hover{
+
+transform:scale(1.04);
+
+}
+
+nav{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+padding:20px 70px;
+background:rgba(255,255,255,.92);
+
+backdrop-filter:blur(8px);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+z-index:999;
+border-bottom:1px solid rgba(0,0,0,.05);
+
+}
+
+nav ul{
+
+display:flex;
+
+list-style:none;
+
+gap:10px;
+
+align-items:center;
+
+}
+nav a{
+
+
+text-decoration:none;
+
+color:#4B3621;
+
+padding:12px 24px;
+
+border-radius:30px;
+
+transition:.3s;
+
+font-weight:bold;
+
+cursor:pointer;
+
+display:inline-block;
+
+position:relative;
+
+z-index:1001;
+
+}
+nav a:hover{
+
+color:#8B5E3C;
+
+transform:translateY(-2px);
+
+}
+.hero{
+position:relative;
+z-index:1;
+
+height:85vh;
+
+padding-top:120px;
+
+background:
+
+linear-gradient(
+rgba(255,255,255,.25),
+rgba(255,255,255,.25)
+)url("beige.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+color:#6F4E37;
+
+text-align:center;
+
+}
+.hero h1{
+
+font-size:58px;
+
+width:80%;
+
+max-width:1100px;
+
+line-height:1.3;
+
+margin:0 auto 25px auto;
+
+color:#5C4033;
+
+}
+.hero p{
+
+font-size:24px;
+
+font-weight:500;
+
+margin-top:10px;
+
+opacity:.9;
+
+}
+
+.hero button{
+
+margin-top:35px;
+
+padding:18px 42px;
+
+font-size:20px;
+
+border-radius:50px;
+
+background:#8B5E3C;
+
+transition:.3s;
+
+}
+
+.hero button:hover{
+
+transform:translateY(-6px);
+
+box-shadow:
+
+0 15px 35px rgba(
+139,
+94,
+60,
+0.25
+);
+
+}
+.section{
+padding:70px;
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(
+auto-fit,
+minmax(300px,1fr)
+);
+
+gap:20px;
+
+}
+
+.card{
+
+background:#fff;
+
+padding:40px;
+
+border-radius:18px;
+
+min-height:180px;
+
+width:100%;
+
+box-shadow:
+
+0 8px 20px rgba(
+92,
+64,
+51,
+0.12
+);
+
+transition:.4s;
+
+color:#5C4033;
+
+cursor:pointer;
+
+}
+.card:hover{
+
+transform:
+
+translateY(-10px);
+
+box-shadow:
+
+0 20px 40px rgba(
+92,
+64,
+51,
+0.25
+);
+
+}
+.dashboard{
+
+background:
+
+linear-gradient(
+135deg,
+
+#F6EFE5,
+
+#EADCC8,
+
+#DCC8AE
+
+);
+
+}
+.profile{
+
+background:
+
+linear-gradient(
+135deg,
+#F5E6D3,
+#EAD7C3
+);
+
+color:#5C4033;
+
+padding:45px;
+
+border-radius:35px;
+
+margin-bottom:40px;
+
+box-shadow:
+
+0 15px 40px rgba(
+92,
+64,
+51,
+0.15
+);
+
+text-align:center;
+
+backdrop-filter:blur(8px);
+
+border:1px solid rgba(
+92,
+64,
+51,
+0.08
+);
+
+}
+button{
+
+padding:12px 20px;
+
+border:none;
+
+background:#6F4E37;
+
+color:white;
+
+margin-top:15px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}
+button{
+
+padding:12px 20px;
+
+border:none;
+
+background:#8B5E3C;
+
+color:white;
+
+margin-top:15px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}button:hover{
+
+transform:
+
+translateY(-5px);
+
+box-shadow:
+
+0 10px 25px rgba(
+124,
+58,
+237,
+0.4
+);
+
+}
+
+.post{
+
+background:#FCF8F2;
+
+padding:30px;
+
+margin-top:25px;
+
+border-radius:25px;
+
+box-shadow:
+
+0 10px 30px rgba(
+0,
+0,
+0,
+0.08
+);
+
+position:relative;
+
+transition:.3s;
+
+}
+.post:hover{
+
+transform:
+
+translateY(-8px);
+
+}
+.menu{
+
+position:absolute;
+
+top:20px;
+
+right:20px;
+
+cursor:pointer;
+
+font-size:28px;
+
+}
+
+.menu-options{
+
+display:none;
+
+position:absolute;
+
+top:40px;
+
+right:0;
+
+background:#FCF8F2;
+
+border-radius:12px;
+
+overflow:hidden;
+
+min-width:120px;
+
+box-shadow:
+
+0 6px 18px rgba(
+92,
+64,
+51,
+0.12
+);
+
+}
+.menu-options div{
+
+padding:10px 16px;
+
+cursor:pointer;
+
+font-size:18px;
+
+color:#5C4033;
+
+}
+
+
+.menu-options div:hover{
+
+background:#F8F1E7;
+
+}
+.comment{
+
+background:#eee;
+
+padding:10px;
+
+margin-top:10px;
+
+border-radius:8px;
+
+}
+
+
+.popup{
+
+display:none;
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.6);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:9999;
+
+}
+
+.box{
+
+background:#FCF8F2;
+
+width:420px;
+
+padding:30px;
+
+border-radius:15px;
+
+position:relative;
+
+z-index:10000;
+
+pointer-events:auto;
+
+box-shadow:
+
+0 20px 40px rgba(
+92,
+64,
+51,
+0.15
+);
+
+}
+
+.box input{
+
+width:100%;
+
+padding:14px;
+
+margin-top:15px;
+
+font-size:16px;
+
+border:1px solid #ccc;
+
+border-radius:8px;
+
+}
+/* ONLY CREATE STORY SECTION */
+
+#create #title{
+
+display:block;
+
+width:80%;
+
+max-width:1100px;
+
+height:75px;
+
+padding:22px;
+
+margin:20px auto;
+
+border:3px solid #D8B89C;
+
+border-radius:18px;
+
+font-size:28px;
+
+background:#FCF8F2;
+
+color:#5C4033;
+
+outline:none;
+
+box-shadow:
+
+0 10px 25px rgba(
+92,
+64,
+51,
+0.10
+);
+
+}#create #content{
+
+color:#5C4033;
+
+display:block;
+
+width:80%;
+
+max-width:1100px;
+
+margin:20px auto;
+
+height:260px;
+
+padding:22px;
+
+border:3px solid #D8B89C;
+
+border-radius:15px;
+
+font-size:20px;
+
+background:#FCF8F2;
+
+outline:none;
+
+resize:none;
+
+box-shadow:
+0 10px 25px rgba(
+124,
+58,
+237,
+0.12
+);
+
+}
+#create input::placeholder,
+#create textarea::placeholder{
+
+color:#8B6B52;
+
+}
+
+
+#create #title:focus,
+#create #content:focus{
+
+border-color:#8B5E3C;
+
+box-shadow:
+0 18px 35px rgba(
+124,
+58,
+237,
+0.25
+);
+
+}
+/* HOVER BOXES */
+
+.stat{
+
+padding:25px;
+
+border-radius:20px;
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+.stat:hover{
+
+background:
+
+linear-gradient(
+135deg,
+#F8F1E7,
+#EFE5D8,
+#E8DCCA
+);
+
+}
+/* NEW DASHBOARD */
+
+.dashboard{
+
+background:
+
+linear-gradient(
+135deg,
+
+#F6EFE5,
+
+#EADCC8,
+
+#DCC8AE
+
+);
+
+}
+footer{
+
+background:#5C4033;
+
+color:white;
+
+padding:30px;
+
+font-size:16px;
+
+letter-spacing:1px;
+
+}
+</style>
+
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+
+BLOGAURA
+
+
+</div>
+
+<ul>
+
+<li><a onclick="topPage()">Home</a></li>
+
+<li><a href="#blogs">Blogs</a></li>
+
+<li><a href="#create">Create Post</a></li>
+
+<li><a onclick="openLogin()">Login</a></li>
+
+<li><a onclick="openRegister()">Register</a></li>
+
+</ul>
+
+</nav>
+
+
+<section class="hero">
+
+<h1>
+
+Welcome To BLOGAURA
+
+</h1>
+
+<p>
+ Your voice. Your story
+
+</p>
+
+<button onclick="openRegister()">
+
+Get Started
+
+</button>
+
+</section>
+
+<section
+class="section"
+id="blogs"
+
+style="display:none">
+<h2 class="blog-title">
+
+Latest Blogs
+
+</h2>
+<br>
+
+<div class="cards">
+
+<div class="card"
+onclick="openBlog('travel')">
+
+<h3>Travel Stories</h3>
+
+<p>Explore beautiful places.</p>
+
+</div>
+
+<div class="card"
+onclick="openBlog('technology')">
+
+<h3>Technology</h3>
+
+<p>Future ideas and trends.</p>
+
+</div>
+
+<div class="card"
+onclick="openBlog('lifestyle')">
+
+<h3>Lifestyle</h3>
+
+<p>Build healthy habits.</p>
+
+</div>
+</div>
+
+</section>
+
+<div
+class="dashboard"
+id="dashboard"
+
+style="display:none">
+<div class="profile">
+
+<h1
+style="
+font-size:48px;
+margin-bottom:15px;
+">
+
+Welcome,
+<span id="showUser">
+
+User
+
+</span>
+
+✨
+
+</h1>
+
+<p
+style="
+font-size:20px;
+opacity:.9;
+">
+
+Create • Inspire • Explore
+
+</p>
+
+<br>
+
+<div
+style="
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+">
+
+<div class="stat">
+
+<h2 id="total">0</h2>
+
+<p>Blogs</p>
+
+</div>
+<div class="stat">
+
+<h2>⭐</h2>
+
+<p>Premium Member</p>
+
+</div>
+
+<div class="stat">
+
+<h2>📧</h2>
+
+<p>
+
+<span id="showEmail"></span>
+
+</p>
+
+</div>
+</div>
+
+</div><section id="create">
+
+<h2
+style="
+font-size:35px;
+color:#5C4033;
+">
+
+Create Your Story
+
+</h2>
+<br>
+
+<input
+id="title"
+placeholder="Post Title">
+
+<textarea
+id="content"
+rows="6"
+placeholder="Write your post">
+</textarea>
+
+<button onclick="publish()">
+
+Publish
+
+</button>
+
+<div id="posts"></div>
+
+</section>
+
+</div>
+
+
+
+<div
+class="popup"
+id="register">
+
+<div class="box">
+
+<h2>
+
+Register
+
+</h2>
+
+<br>
+
+<input
+id="username"
+placeholder="Username">
+
+<input
+id="email"
+placeholder="Email">
+
+<input
+id="password"
+type="password"
+placeholder="Password">
+
+<button onclick="registerUser()">
+
+Register
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div
+class="popup"
+id="login">
+
+<div class="box">
+
+<h2>
+
+Login
+
+</h2>
+
+<br>
+
+<input
+id="loginEmail"
+placeholder="Email">
+
+<input
+id="loginPass"
+type="password"
+placeholder="Password">
+
+<button onclick="loginUser()">
+
+Login
+
+</button>
+
+</div>
+
+</div>
+
+
+
+
+<script>
+
+function openRegister(){
+document.getElementById("register").style.display="flex";
+}
+
+function openLogin(){
+document.getElementById("login").style.display="flex";
+}
+
+function closePopup(id){
+document.getElementById(id).style.display="none";
+}
+
+function registerUser(){
+
+let user =
+document.getElementById("username").value.trim();
+
+let email =
+document.getElementById("email").value.trim();
+
+let password =
+document.getElementById("password").value.trim();
+
+if(
+user===""
+||
+
+email===""
+||
+password===""){
+alert("Fill all details");
+return;
+}
+
+localStorage.setItem(
+"user",
+JSON.stringify({
+user:user,
+email:email,
+password:password
+})
+);
+
+alert(
+"Registered Successfully"
+);
+
+closePopup("register");
+
+openLogin();
+
+}
+
+
+
+function loginUser(){
+
+let data = JSON.parse(
+localStorage.getItem("user")
+);
+
+if(!data){
+alert("Register First");
+return;
+}
+
+let email =
+document.getElementById("loginEmail")
+.value
+.trim();
+
+let password =
+document.getElementById("loginPass")
+.value
+.trim();
+
+
+if(
+
+email.trim().toLowerCase() ===
+data.email.trim().toLowerCase()
+
+&&
+
+password.trim() ===
+data.password.trim()
+
+){
+
+document.getElementById("dashboard")
+.style.display="block";
+
+document.getElementById("blogs")
+.style.display="block";
+
+document.getElementById("showUser")
+.innerHTML=data.user;
+
+document.getElementById("showEmail")
+.innerHTML=data.email;
+
+closePopup("login");
+
+showPosts();
+
+window.scrollTo({
+top:1000,
+behavior:"smooth"
+});
+}
+else{
+
+alert("Wrong Email or Password");
+
+}
+
+}
+function publish(){
+
+let title=
+document.getElementById("title").value.trim();
+
+let content=
+document.getElementById("content").value.trim();
+
+if(title==="" || content===""){
+alert("Write title and content");
+return;
+}
+
+let posts=
+JSON.parse(
+localStorage.getItem("posts")
+)||[];
+
+posts.push({
+
+title:title,
+
+content:content
+
+});
+localStorage.setItem(
+"posts",
+JSON.stringify(posts)
+);
+
+
+showPosts();
+
+document.getElementById("title").value="";
+document.getElementById("content").value="";
+
+alert("Blog Published");
+
+}
+
+
+function showPosts(){
+
+let posts=
+JSON.parse(
+localStorage.getItem("posts")
+)||[];
+
+let container=
+document.getElementById("posts");
+
+container.innerHTML="";
+
+posts.forEach((post,index)=>{
+
+container.innerHTML+=`
+
+<div class="post">
+
+<div class="menu">
+
+⋮
+
+<div
+class="menu-options"
+id="menu${index}">
+
+<div onclick="event.stopPropagation();editPost(${index})">
+
+✏️ Edit
+
+</div>
+
+<div onclick="event.stopPropagation();deletePost(${index})">
+
+🗑️ Delete
+
+</div>
+
+</div>
+
+</div>
+
+<h2>${post.title}</h2>
+
+<p>${post.content}</p>
+
+</div>
+
+`;
+
+});
+
+document.getElementById(
+"total"
+).innerHTML=
+posts.length;
+
+document
+.querySelectorAll(".menu")
+.forEach((menu,index)=>{
+
+menu.onclick=(e)=>{
+
+e.stopPropagation();
+
+let box=
+document.getElementById(
+`menu${index}`
+);
+
+box.style.display=
+
+box.style.display==="block"
+
+?
+
+"none"
+
+:
+
+"block";
+
+};
+
+});
+
+}
+function deletePost(index){
+
+let posts=
+JSON.parse(
+localStorage.getItem("posts")
+);
+
+posts.splice(index,1);
+
+localStorage.setItem(
+"posts",
+JSON.stringify(posts)
+);
+
+showPosts();
+
+}
+
+function editPost(index){
+
+let posts=
+JSON.parse(
+localStorage.getItem("posts")
+);
+
+document
+.getElementById("title")
+.value=
+posts[index].title;
+
+document
+.getElementById("content")
+.value=
+posts[index].content;
+
+posts.splice(index,1);
+
+localStorage.setItem(
+"posts",
+JSON.stringify(posts)
+);
+
+showPosts();
+
+}
+</script>
+</body>
+
+</html>
